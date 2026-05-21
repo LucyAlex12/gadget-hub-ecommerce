@@ -1,0 +1,14 @@
+const products=[
+  {name:"Nova 5G Phone",cat:"phones",price:420000,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80",desc:"Fast 5G phone with bright display and all-day battery."},
+  {name:"CreatorBook Pro",cat:"laptops",price:1250000,img:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80",desc:"Laptop for design, coding, video editing, and remote work."},
+  {name:"Pulse Pods Max",cat:"audio",price:115000,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80",desc:"Noise-reducing earbuds for commute and calls."},
+  {name:"Desk Stream Mic",cat:"creator",price:88000,img:"https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=80",desc:"Clean audio mic for podcasts, content, and meetings."},
+  {name:"UltraTab Air",cat:"phones",price:510000,img:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=80",desc:"Tablet for notes, media, and productivity."},
+  {name:"BassBox Mini",cat:"audio",price:73000,img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80",desc:"Portable speaker with deep sound for small gatherings."}
+];
+const cart=JSON.parse(localStorage.getItem("circuitCart")||"[]");const money=n=>"NGN "+n.toLocaleString();
+function save(){localStorage.setItem("circuitCart",JSON.stringify(cart));count()}function count(){document.querySelectorAll("#cartCount").forEach(e=>e.textContent=cart.length)}
+function render(list=products){const grid=document.querySelector("[data-products]");if(!grid)return;const items=grid.dataset.products==="featured"?products.slice(0,3):list;grid.innerHTML=items.map(p=>`<article class="product" data-cat="${p.cat}"><img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div><button data-add="${p.name}">Add to cart</button></article>`).join("")}
+function renderCart(){const wrap=document.getElementById("cartItems");if(!wrap)return;wrap.innerHTML=cart.length?cart.map(i=>`<div class="cart-item"><div><strong>${i.name}</strong><p>${money(i.price)}</p></div><span>In stock</span></div>`).join(""):'<div class="cart-item"><strong>Your cart is empty.</strong><a href="shop.html">Shop gadgets</a></div>';document.getElementById("cartTotal").textContent=money(cart.reduce((a,b)=>a+b.price,0))}
+document.addEventListener("click",e=>{const name=e.target.dataset.add;if(name){cart.push(products.find(p=>p.name===name));save();e.target.textContent="Added"}if(e.target.classList.contains("filter")){document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));e.target.classList.add("active");const cat=e.target.dataset.filter;render(cat==="all"?products:products.filter(p=>p.cat===cat))}});
+render();renderCart();count();
